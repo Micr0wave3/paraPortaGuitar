@@ -8,6 +8,7 @@
 #include "meter.h"
 #include "settings.h"
 #include "osc.h"
+#include "panel.h"
 
 static int fails, checks;
 #define CHECK(c) do { checks++; if (!(c)) { fails++; printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); } } while (0)
@@ -235,6 +236,82 @@ static void test_osc(void)
     EQ(e48, 1);                                            // unknown rate: 48 kHz family
 }
 
+// Port 8D as the XU316 reads it: bit 0 GAIN A, 3 GAIN B, 4 GAIN push, 5 VOL A, 6 VOL B, 7 VOL push;
+// pulled up, so idle reads all ones.
+#define IDLE 0xFFu
+static unsigned knobs(unsigned ga, unsigned gb, unsigned gsw, unsigned va, unsigned vb, unsigned vsw)
+{
+    unsigned v = IDLE & ~(1u << 0 | 1u << 3 | 1u << 4 | 1u << 5 | 1u << 6 | 1u << 7);
+    return v | ga << 0 | gb << 3 | gsw << 4 | va << 5 | vb << 6 | vsw << 7;
+}
+
+static void test_panel(void)
+{
+    uint8_t rec[PANEL_REC_SIZE];
+    unsigned t = 0, ch;
+    panel_init(rec, 0, IDLE);                              // no record: defaults, mute and monitor off
+    EQ(panel_gain(), 12);
+    EQ(panel_vol(), -20);
+    EQ(panel_mute(), 0);
+    EQ(panel_monitor(), 0);
+    ctl_t c;
+    ctl_init(&c);
+    c.gain_db = 30;
+    c.vol_db = -10;
+    settings_pack(&c, rec);
+    panel_init(rec, 1, IDLE);
+    EQ(panel_gain(), 30);
+    EQ(panel_vol(), -10);
+    // one GAIN detent clockwise: A falls first (11 -> 01 -> 00)
+    EQ(panel_tick(knobs(0, 1, 1, 1, 1, 1), ++t), 0);
+    ch = panel_tick(knobs(0, 0, 1, 1, 1, 1), ++t);
+    EQ(ch, PANEL_GAIN);
+    EQ(panel_gain(), 31);
+    // one VOLUME detent counter-clockwise from rest at 11: B falls first
+    panel_tick(knobs(0, 0, 1, 1, 0, 1), ++t);
+    ch = panel_tick(knobs(0, 0, 1, 0, 0, 1), ++t);
+    EQ(ch, PANEL_VOL);
+    EQ(panel_vol(), -11);
+    // VOLUME push: a 5 ms glitch does nothing, 25 ms held toggles mute once
+    unsigned i, changes = 0;
+    for (i = 0; i < 5; i++)
+        changes |= panel_tick(knobs(0, 0, 1, 0, 0, 0), ++t);
+    for (i = 0; i < 30; i++)
+        changes |= panel_tick(knobs(0, 0, 1, 0, 0, 1), ++t);
+    EQ(changes, 0);
+    EQ(panel_mute(), 0);
+    for (i = 0; i < 200; i++)
+        changes |= panel_tick(knobs(0, 0, 1, 0, 0, 0), ++t);
+    EQ(changes, PANEL_VOL);
+    EQ(panel_mute(), 1);
+    for (i = 0; i < 30; i++)
+        panel_tick(knobs(0, 0, 1, 0, 0, 1), ++t);
+    for (i = 0; i < 30; i++)
+        panel_tick(knobs(0, 0, 1, 0, 0, 0), ++t);
+    EQ(panel_mute(), 0);                                   // second press: unmuted
+    for (i = 0; i < 30; i++)
+        panel_tick(knobs(0, 0, 1, 0, 0, 1), ++t);
+    changes = 0;
+    for (i = 0; i < 30; i++)
+        changes |= panel_tick(knobs(0, 0, 0, 0, 0, 1), ++t);   // GAIN push: monitor
+    EQ(changes, PANEL_MON);
+    EQ(panel_monitor(), 1);
+    // LEDs: lit bits; monitor (bit 6) and streaming (bit 7); a turn shows the knob for 1.5 s
+    unsigned l = panel_leds(0x7FFFFFFFu, 1, t + 2000);
+    EQ(l, 0xFF);
+    EQ(panel_leds(0, 0, t + 4000), 0x40);                  // peak hold over, only the monitor LED
+    // settings saved 2 s after the last turn, monitor and mute not part of it
+    unsigned last_turn = 4;
+    uint8_t out[PANEL_REC_SIZE];
+    EQ(panel_save_due(last_turn + 1000, out), 0);
+    EQ(panel_save_due(last_turn + 2100, out), 1);
+    ctl_init(&c);
+    EQ(settings_unpack(&c, out), 1);
+    EQ(c.gain_db, 31);
+    EQ(c.vol_db, -11);
+    EQ(panel_save_due(last_turn + 9000, out), 0);
+}
+
 int main(void)
 {
     test_encoder();
@@ -245,6 +322,7 @@ int main(void)
     test_leds_compose();
     test_settings();
     test_osc();
+    test_panel();
     printf("%d/%d checks passed\n", checks - fails, checks);
     return fails ? 1 : 0;
 }

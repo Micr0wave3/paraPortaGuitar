@@ -4,6 +4,10 @@
 #ifndef OSC_H
 #define OSC_H
 
+#ifdef __XC__
+void osc_plan(unsigned rate, unsigned &en48, unsigned &en44, int &step_off_first);
+#else
 void osc_plan(unsigned rate, unsigned *en48, unsigned *en44, int *step_off_first);
+#endif
 
 #endif
