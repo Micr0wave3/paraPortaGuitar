@@ -1,0 +1,10 @@
+.superpowers/
+__pycache__/
+*.pyc
+*-backups/
+*.kicad_prl
+_autosave-*
+*.lck
+fp-info-cache
+firmware/**/build/
+firmware/**/bin/
