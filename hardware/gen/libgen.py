@@ -48,9 +48,19 @@ TAC = build_symbol("TAC5212", "U", "TAC5212", PROJECT + ":TI_RGE0024R_VQFN-24_4x
                    keywords="codec adc dac headphone")
 
 
+# ------------------------------------------------------------------ OPA2376 (one unit, so the generator can wire it)
+OPA = build_symbol("OPA2376", "U", "OPA2376", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+                   [("3", "+INA", IN), ("2", "-INA", IN), None, ("5", "+INB", IN), ("6", "-INB", IN)],
+                   [("1", "OUTA", OU), None, None, ("7", "OUTB", OU)],
+                   bottom=[("4", "V-", PW)], top=[("8", "V+", PW)], width=20.32,
+                   description="TI dual CMOS rail-to-rail op-amp, 7.5 nV/rtHz, 5.5 MHz, SOIC-8",
+                   datasheet="https://www.ti.com/lit/ds/symlink/opa2376.pdf", keywords="opamp low noise")
+CUSTOM = {"XU316-1024-QF60A": XU, "TAC5212": TAC, "OPA2376": OPA}
+
+
 def write_symbols():
     lib = S("kicad_symbol_lib", S("version", 20231120), S("generator", "paraportaguitar_libgen"),
-            S("generator_version", "1.0"), XU, TAC)
+            S("generator_version", "1.0"), *CUSTOM.values())
     open(PRJ_SYM, "w", encoding="utf-8", newline="\n").write(dump(lib) + "\n")
 
 

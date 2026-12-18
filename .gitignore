@@ -8,3 +8,4 @@ _autosave-*
 fp-info-cache
 firmware/**/build/
 firmware/**/bin/
+.claude/
