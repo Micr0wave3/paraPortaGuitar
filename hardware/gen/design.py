@@ -252,7 +252,7 @@ C("C44", "100pF", "GTR_IN", GND, "RF filter", B)
 ESD("D2", "GTR_IN", "Guitar input ESD", B)
 C("C45", "100nF/C0G", "GTR_IN", "GTR_AC", "Input coupling, C0G (no voltage coefficient)", B)
 R("R26", "1M", "GTR_AC", "VBIAS", "Input bias: sets the 1 MOhm input impedance", B)
-P("U8", "Amplifier_Operational:OPA2376xxD", "OPA2376AIDR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+P("U8", LIB + ":OPA2376", "OPA2376AIDR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
   {"1": "BUF_OUT", "2": "BUF_OUT", "3": "GTR_AC", "4": GND, "5": "VBIAS", "6": "INV_N",
    "7": "INV_OUT", "8": "+5V_OP"},
   "C46316", "TI OPA2376AIDR", "Dual CMOS op-amp, 7.5 nV/rtHz, 2 fA/rtHz: buffer (A) and inverter (B)", B)
