@@ -141,21 +141,14 @@ sh.write(SCH, TITLE, REV, DATE, paper="A1",
 
 
 # ------------------------------------------------------------------ project file + library tables
-def nets_of(prefixes):
-    from design import netmap
-    return [n for n in sorted(netmap()) if any(n == p or (p.endswith("*") and n.startswith(p[:-1])) for p in prefixes)]
+from design import netmap, net_class, CLASSES, HALF_WIDTH
 
-
-CLASSES = {
-    "Power": ["VBUS", "+5V", "+5V_OP", "+1V8_D", "+3V3_USB", "+3V3_A", "+1V8_CLK", "SW_1V8", "PLL_AVDD", "CODEC_DREG"],
-    "Core": ["+0V9", "SW_0V9"],
-    "Audio": ["GTR_*", "BUF_OUT", "INV_*", "ADC_*", "VBIAS", "HP_*", "CODEC_VREF"],
-    "USB": ["USB_DP", "USB_DM", "CC1", "CC2"],
-    "Clock": ["MCLK_X", "OSC_48", "OSC_44"],
-}
 pro = json.load(open(os.path.join(os.path.dirname(__file__), "template.kicad_pro"), encoding="utf-8"))
-pro["net_settings"]["netclass_patterns"] = [{"netclass": c, "pattern": "/" + n}
-                                            for c, pats in CLASSES.items() for n in nets_of(pats)]
+pro["net_settings"]["netclass_patterns"] = [{"netclass": net_class(n), "pattern": "/" + n}
+                                            for n in sorted(netmap()) if net_class(n) not in ("Default", "GND")]
+for c in pro["net_settings"]["classes"]:
+    c["clearance"] = 0.1                 # one clearance everywhere: JLCPCB's 4-layer minimum is 0.09
+    c["track_width"] = round(2 * HALF_WIDTH.get(c["name"], HALF_WIDTH["Default"]), 3)
 pro["net_settings"]["netclass_patterns"].append({"netclass": "GND", "pattern": "GND"})
 pro["sheets"] = [[sh.root, ""]]
 pro["schematic"]["top_level_sheets"][0]["uuid"] = sh.root

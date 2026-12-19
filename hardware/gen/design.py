@@ -263,7 +263,7 @@ C("C47", "100nF", "+5V_OP", GND, "Op-amp decoupling", B)
 R("R29", "82k", "+5V_OP", "VBIAS", "Bias divider top: VBIAS = 1.82 V", B)
 R("R30", "47k", "VBIAS", GND, "Bias divider bottom", B)
 C("C48", "10uF", "VBIAS", GND, "Bias filter", B)
-C("C49", "2.2uF", "BUF_OUT", "ADC_INP", "AC coupling to IN1P (with 11 kOhm: 6.6 Hz)", B)
+C("C49", "2.2uF", "BUF_OUT", "ADC_INP", "AC coupling to IN1P (with the codec set to 5 kOhm: 14.5 Hz)", B)
 C("C50", "2.2uF", "INV_OUT", "ADC_INM", "AC coupling to IN1M", B)
 
 # =============================================================== Headphones
@@ -323,6 +323,27 @@ for i in range(1, 5):
     P("H%d" % i, "Mechanical:MountingHole", "M2", "MountingHole:MountingHole_2.2mm_M2", {}, block="mech")
 
 BY_REF = {p["ref"]: p for p in PARTS}
+
+# net classes (KiCad project) and the track half-widths the router uses for them
+CLASSES = {
+    "Power": ["VBUS", "+5V", "+5V_OP", "+1V8_D", "+3V3_USB", "+3V3_A", "+1V8_CLK", "SW_1V8", "PLL_AVDD", "CODEC_DREG"],
+    "Core": ["+0V9", "SW_0V9"],
+    "Audio": ["GTR_*", "BUF_OUT", "INV_*", "ADC_*", "VBIAS", "HP_*", "CODEC_VREF"],
+    "USB": ["USB_DP", "USB_DM", "CC1", "CC2"],
+    "Clock": ["MCLK_X", "OSC_48", "OSC_44"],
+}
+# track half-widths per net class (mm). 0.3 mm power and core tracks still reach the XU316's 0.4 mm pitch
+# pads with 0.127 mm clearance; gen_sch writes them into the project's net classes for the router
+HALF_WIDTH = {"Power": 0.15, "Core": 0.15, "Audio": 0.1, "USB": 0.1, "Clock": 0.075, "GND": 0.15, "Default": 0.075}
+
+
+def net_class(net):
+    if net == GND:
+        return "GND"
+    for c, pats in CLASSES.items():
+        if any(net == p or (p.endswith("*") and net.startswith(p[:-1])) for p in pats):
+            return c
+    return "Default"
 
 
 def netmap():

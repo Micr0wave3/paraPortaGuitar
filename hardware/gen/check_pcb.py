@@ -45,9 +45,12 @@ for ref, f in fps.items():
         if not poly.Contains(pcbnew.VECTOR2I(int(x), int(y))):
             errs.append("%s courtyard corner (%.2f, %.2f) outside the board" % (ref, mm(x) - OX, mm(y) - OY))
             break
-t = [p for p in fps["J5"].Pads() if p.GetNumber() == "T"][0]
-front = mm(t.GetPosition().x) - OX - 3.91
-if abs(front) > 0.1:
+# J5 (Neutrik drawing ST-NMJ6HCD2): the front face is 4.0 mm in front of the S pin, T is deepest inside
+j5 = {p.GetNumber(): mm(p.GetPosition().x) - OX for p in fps["J5"].Pads()}
+front = j5["S"] - 4.0
+if not j5["S"] < j5["T"]:
+    errs.append("J5 faces into the board: its S pin (mouth side) must be nearer the left edge than T")
+elif abs(front) > 0.1:
     errs.append("J5 body front at x = %.2f, must be at the left edge (0)" % front)
 if abs(mm(fps["J1"].GetPosition().x) - OX - 32.0) > 0.05:
     errs.append("J1 not centred at x = 32")

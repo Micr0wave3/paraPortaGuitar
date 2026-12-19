@@ -10,12 +10,18 @@ W, H, R_CORNER = 64.0, 95.0, 6.0
 NOTCH_X, NOTCH_Y = 12.0, 57.0            # bottom-left notch for the headphone plug (as on the microDAC)
 HOLES = {"H1": (4.55, 4.55), "H2": (59.55, 4.55), "H3": (14.65, 80.45), "H4": (59.55, 90.55)}
 CAMERA_Y = 20.0                          # tall parts stay below this line
+# MagSafe ring centre on the back: off the board centre so a 56 mm ring clears the headphone notch
+# (and the case sits a little lower on the phone, further from the camera)
+MAGSAFE_C = (36.0, 44.0)
 TALL = ["J5", "SW1", "SW2"]
 EDGE_PARTS = {"J1", "J2", "J5"}          # connectors whose bodies reach over the board edge
 
 # ref: (x, y, rotation in degrees)
 FIXED = {
-    "J5": (3.91, 24.0, 0),               # guitar jack: body front on the left edge, ferrule out 2.9 mm
+    # guitar jack, mouth out of the left edge. Neutrik's drawing (ST-NMJ6HCD2): the front face is 4.0 mm
+    # in front of the S pin and T is deepest inside, so the footprint's mouth is at +x: turned 180 deg,
+    # S at x 3.91 puts the front face at -0.09 and the 3 mm threaded ferrule out of the edge.
+    "J5": (16.61, 40.23, 180),
     "J2": (6.05, 49.9, 180),             # headphone jack: mouth down into the notch (microDAC position)
     "J1": (32.0, 91.4, 0),               # USB-C centred on the bottom edge
     "SW1": (43.5, 28.5, 0),              # GAIN knob, shaft at (51, 31)
@@ -51,10 +57,11 @@ ANCHORED = [
     ("C22", 0, "U9", "31", 2.2, 2.4), ("C23", 90, "U9", "30", 2.4, 2.2),
     ("C24", 0, "U9", "64", 0.0, -9.0),
     # VDDIO, USB and PLL supplies next to their pins
+    # the PLL filter first: FB2's PLL_AVDD pad right under pin 22, C15 under FB2 with PLL_AVDD on top
+    ("FB2", 90, "U9", "22", 0.0, 2.6), ("C15", 270, "U9", "22", 0.0, 5.6),
     ("C25", 0, "U9", "8", -2.4, 0.0), ("C26", 0, "U9", "38", 2.4, 0.0), ("C27", 90, "U9", "52", 0.0, -2.4),
     ("C28", 90, "U9", "17", 0.0, 2.4), ("C29", 90, "U9", "26", 0.0, 2.4),
     ("C30", 0, "U9", "31", 2.4, 0.6), ("C31", 90, "U9", "30", 0.0, 4.2),
-    ("FB2", 90, "U9", "22", 0.0, 2.6), ("C15", 90, "U9", "22", 0.0, 4.8),
     ("R10", 90, "U9", "21", -0.8, 4.8), ("C33", 90, "U9", "21", -1.6, 2.6),
     ("C32", 0, "U9", "8", -4.0, 3.0),
     # crystal
@@ -87,7 +94,8 @@ ANCHORED = [
     ("U6", 0, "U7", "23", 2.2, 6.0), ("C10", 90, "U6", "1", -1.8, 0.0), ("C11", 90, "U6", "5", 1.8, 0.0),
     ("R19", 0, "U7", "4", 2.6, 0.0),
     # guitar input
-    ("R25", 90, "J5", "T", 0.0, -4.4), ("D2", 90, "J5", "T", 0.0, -8.2), ("C44", 90, "J5", "T", 2.2, -4.4),
+    # above the jack's front pin row (SN, unconnected), next to the op-amp; the tip (T, rear) runs under the jack
+    ("R25", 90, "J5", "SN", 0.0, -4.4), ("D2", 90, "J5", "SN", 0.0, -8.2), ("C44", 90, "J5", "SN", 2.2, -4.4),
     ("C45", 0, "U8", "3", -4.2, 2.4), ("R26", 90, "U8", "3", -1.2, 4.2),
     ("R27", 0, "U8", "6", 0.0, 2.6), ("R28", 0, "U8", "7", 2.8, 0.0), ("C46", 0, "U8", "7", 2.8, -1.6),
     ("C47", 0, "U8", "8", 0.0, -2.0), ("R7", 0, "U8", "8", 0.0, -3.6), ("C12", 0, "U8", "8", -3.6, -3.6),
