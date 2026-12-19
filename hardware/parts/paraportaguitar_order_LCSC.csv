@@ -1,0 +1,49 @@
+Quantity,LCSC Part Number,Manufacturer Part Number,Manufacturer,Designator,Description,Qty per board,LCSC stock,Stock checked,Unit price USD,Line USD
+20,C15850,CL21A106KAYNNNE,Samsung Electro-Mechanics,"C1,C9,C11","5 V bulk; LDO output, low ESR",3,"2,000",19 Dec 2026,0.0222,0.44
+20,C96446,CL10A106MA8NRNC,Samsung Electro-Mechanics,"C2,C4,C24,C32,C37,C40,C42,C48",1.8 V buck input; 0.9 V buck input; XU316 VDD bulk; 1.8 V bulk at the XU316; AVDD; DREG (internal digital regulator); IOVDD; Bias filter,8,"185,360",19 Dec 2026,0.0246,0.49
+20,C45783,CL21A226MAQNNNE,Samsung Electro-Mechanics,"C3,C5,C12",1.8 V buck output; 0.9 V buck output; Op-amp supply filter,3,"237,400",19 Dec 2026,0.0627,1.25
+20,C128624,CC0603KRX5R9BB105,YAGEO,"C6,C7,C15,C30,C39",LDO input; LDO output; PLL_AVDD filter; XU316 USB_VDD18; VREF filter (datasheet minimum 1 uF),5,"24,120",19 Dec 2026,0.0204,0.41
+10,C69335,CL10A475KA8NQNC,Samsung Electro-Mechanics,"C8,C10",LDO input,2,"336,030",19 Dec 2026,0.0302,0.30
+100,C1653,CL10C220JB8NNNC,Samsung Electro-Mechanics,"C13,C14,C46","Crystal load; Inverter feedback, rolls off above 700 kHz",3,"1,376,700",19 Dec 2026,0.0066,0.66
+100,C1591,CL10B104KB8NNNC,Samsung Electro-Mechanics,"C16,C17,C18,C19,C20,C21,C22,C23,C25,C26,C27,C28,C29,C31,C33,C34,C35,C36,C38,C41,C43,C47,C57,C58",XU316 VDD decoupling; XU316 VDDIO decoupling; XU316 USB_VDD33; Reset delay; Flash decoupling; Oscillator decoupling; AVDD; DREG; IOVDD; Op-amp decoupling; Expander VCCI; Expander VCCP,24,"247,800",19 Dec 2026,0.0056,0.56
+100,C14858,CL10C101JB8NNNC,Samsung Electro-Mechanics,C44,RF filter,1,"2,225,300",19 Dec 2026,0.0055,0.55
+5,C97946,GRM31C5C1H104JA01L,muRata,C45,"Input coupling, C0G (no voltage coefficient)",1,"91,095",19 Dec 2026,0.2091,1.05
+50,C23630,CL10A225KO8NNNC,Samsung Electro-Mechanics,"C49,C50",AC coupling to IN1P (with the codec set to 5 kOhm: 14.5 Hz); AC coupling to IN1M,2,"572,500",19 Dec 2026,0.0082,0.41
+100,C57112,0603B103K500NT,FH,"C51,C52,C53,C54,C55,C56",Knob debounce (0.1 ms),6,0,19 Dec 2026,0.0040,0.40
+5,C151296,SMF5.0A,Littelfuse,D1,VBUS surge / ESD clamp,1,"64,355",19 Dec 2026,0.1197,0.60
+10,C19224,"PESD5V0S1BA,115",Nexperia,"D2,D3,D4,D5",Guitar input ESD; Left output ESD; Right output ESD; Common ESD,4,"35,430",19 Dec 2026,0.0664,0.66
+50,C125098,LTST-C191KGKT,LITEON,"D6,D7,D8,D13","Meter -36 dBFS, green; Meter -24 dBFS, green; Meter -18 dBFS, green; USB streaming, green",4,"88,400",19 Dec 2026,0.0200,1.00
+50,C125100,LTST-C191KSKT,LITEON,"D9,D10","Meter -12 dBFS, yellow; Meter -6 dBFS, yellow",2,"102,250",19 Dec 2026,0.0194,0.97
+20,C125099,LTST-C191KRKT,LITEON,D11,"Meter -1 dBFS (clip), red",1,"292,280",19 Dec 2026,0.0185,0.37
+100,C965807,XL-1608UBC-04,XINGLIGHT,D12,"Direct monitoring on, blue",1,"2,325,600",19 Dec 2026,0.0043,0.43
+50,C85833,BLM18KG601SN1D,muRata,"FB1,FB2",5 V input filter; PLL_AVDD filter (XMOS recommended),2,"1,362,400",19 Dec 2026,0.0182,0.91
+5,C165948,TYPE-C-31-M-12,Korean Hroparts Elec,J1,"USB-C receptacle to the phone, USB 2.0 high speed",1,"238,155",19 Dec 2026,0.1888,0.94
+5,C2939583,PJ-31060,HOOYA,J2,"3.5 mm headphone jack (sleeve and ring 2 at the common, not ground)",1,"9,710",19 Dec 2026,0.2558,1.28
+5,C41376042,HX PZ1.27-2x10P TP,hanxia,J3,XMOS XTAG 4 programming / xSCOPE (xSYS2 pinout),1,"2,055",19 Dec 2026,0.2013,1.01
+2,C368502,NMJ6HCD2,Neutrik,J5,"6.35 mm guitar input, switched: the tip is grounded while nothing is plugged in",1,830,19 Dec 2026,3.3002,6.60
+5,C237482,DFE252012PD-2R2M=P2,muRata,"L1,L2",Buck inductor,2,"2,805",19 Dec 2026,0.2101,1.05
+100,C23186,0603WAF5101T5E,UNI-ROYAL,"R1,R2",CC1 Rd: the board is a USB-C sink; CC2 Rd,2,"8,063,600",19 Dec 2026,0.0015,0.15
+100,C2907009,FRC0603F2003TS,FOJAN,"R3,R6",1.8 V divider top (0.6 V reference); 0.9 V divider bottom,2,"857,100",19 Dec 2026,0.0016,0.16
+100,C25803,0603WAF1003T5E,UNI-ROYAL,"R4,R5,R22,R23,R24",1.8 V divider bottom; 0.9 V divider top; Defined MCLK level while both outputs are off; Oscillator off until the XU316 enables it,5,"8,905,100",19 Dec 2026,0.0020,0.20
+100,C23140,0603WAF330JT5E,UNI-ROYAL,"R7,R12,R13,R16,R17,R18,R19,R20,R21","Op-amp supply filter (with C12: 220 Hz); xSCOPE link series; I2S playback data series termination; I2S frame clock series termination; I2S bit clock series termination; I2S record data series termination (at the codec); MCLK series, 48 kHz family; MCLK series, 44.1 kHz family",9,"1,643,200",19 Dec 2026,0.0019,0.19
+100,C88607,RS-03K6800FT,FH,R8,Crystal drive limit,1,"272,600",19 Dec 2026,0.0022,0.22
+100,C22935,0603WAF1004T5E,UNI-ROYAL,"R9,R26",Crystal feedback; Input bias: sets the 1 MOhm input impedance,2,"2,238,300",19 Dec 2026,0.0016,0.16
+100,C98220,RC0603FR-0710KL,YAGEO,"R10,R11,R27,R28,R31,R32,R33,R34,R35,R36,R37",Reset pull-up; Flash CS pull-up; Inverter input; Inverter feedback (gain -1); Knob pull-up; Expander reset pull-up,11,"9,241,600",19 Dec 2026,0.0017,0.17
+100,C23162,0603WAF4701T5E,UNI-ROYAL,"R14,R15",I2C pull-up,2,"4,313,000",19 Dec 2026,0.0016,0.16
+100,C21190,0603WAF1001T5E,UNI-ROYAL,R25,"Input series resistor (ESD, RF)",1,"6,517,800",19 Dec 2026,0.0015,0.15
+100,C310289,RS-03K8202FT,FH,R29,Bias divider top: VBIAS = 1.82 V,1,"27,900",19 Dec 2026,0.0016,0.16
+100,C25819,0603WAF4702T5E,UNI-ROYAL,R30,Bias divider bottom,1,"997,300",19 Dec 2026,0.0034,0.34
+100,C4190,0603WAF2201T5E,UNI-ROYAL,"R38,R39,R40,R41,R42,R43,R44,R45","LED current, about 1.4 mA",8,"2,578,100",19 Dec 2026,0.0015,0.15
+4,C255515,EC11E18244A5,ALPSALPINE,"SW1,SW2","Gain knob (push: direct monitoring), 18 pulses / 36 detents, push switch; Volume knob (push: mute), 18 pulses / 36 detents, push switch",2,"2,139",19 Dec 2026,2.4701,9.88
+5,C7519,USBLC6-2SC6,ST,U1,USB 2.0 high-speed ESD protection,1,"38,290",19 Dec 2026,0.1628,0.81
+5,C141836,TLV62569DBVR,TI,"U2,U3","Buck 5 V -> 1.8 V digital (XU316 I/O, flash, codec IOVDD, expander); Buck 5 V -> 0.9 V XU316 core, enabled by 1.8 V",2,"545,380",19 Dec 2026,0.0821,0.41
+5,C404027,TLV75533PDBVR,TI,U4,LDO 3.3 V for the XU316 USB PHY,1,"2,165",19 Dec 2026,0.1230,0.61
+5,C963430,TPS7A2018PDBVR,TI,U5,Low-noise 1.8 V: audio oscillators,1,"31,325",19 Dec 2026,0.2488,1.24
+5,C2862740,TPS7A2033PDBVR,TI,U6,Low-noise 3.3 V: codec AVDD,1,"57,050",19 Dec 2026,0.2098,1.05
+2,C44853694,TAC5212IRGER,TI,U7,"Stereo codec: 119 dB ADC, 120 dB DAC, 62.5 mW headphone driver, I2C 0x50 (ADDR = GND)",1,373,19 Dec 2026,7.8714,15.74
+2,C46316,OPA2376AIDR,TI,U8,"Dual CMOS op-amp, 7.5 nV/rtHz, 2 fA/rtHz: buffer (A) and inverter (B)",1,"16,129",19 Dec 2026,1.5989,3.20
+2,C2456252,W25Q32JWSSIQ,Winbond,U10,"32 Mbit QSPI boot flash, 1.8 V version",1,"2,604",19 Dec 2026,1.5519,3.10
+2,C206177,TCA6408APWR,TI,U11,"I2C I/O expander, 1.8 V bus side, 5 V LED side",1,"4,642",19 Dec 2026,0.7453,1.49
+2,C5452664,SX2M24.576M20F30TNN,SCTF,X1,"Audio oscillator 24.576 MHz (48 kHz family), output enable",1,"3,123",19 Dec 2026,0.4110,0.82
+2,C5452663,SX2M22.5792M20F30TNN,SCTF,X2,"Audio oscillator 22.5792 MHz (44.1 kHz family), output enable",1,"1,308",19 Dec 2026,0.3945,0.79
+5,C70590,X322524MOB4SI,YXC Crystal Oscillators,Y1,"24 MHz, 12 pF load, 10 ppm",1,"170,270",19 Dec 2026,0.0936,0.47

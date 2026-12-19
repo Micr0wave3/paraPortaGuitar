@@ -1,0 +1,2 @@
+Quantity,Manufacturer Part Number,Manufacturer,Designator,Description,DigiKey Part Number (reference),Why not LCSC
+2,XU316-1024-QF60A-C24,XMOS,U9,"xcore.ai USB 2.0 HS audio processor, 1.8 V I/O (DigiKey)",880-XU316-1024-QF60A-C24-ND,LCSC only has the QF60B (3.3 V I/O); this board runs the XU316's I/O at 1.8 V

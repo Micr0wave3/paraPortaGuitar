@@ -1,0 +1,52 @@
+References,Qty,Value,Footprint,Manufacturer part,LCSC,Notes
+"C1, C9, C11",3,10uF,C_0805_2012Metric,Samsung CL21A106KAYNNNE 25 V X5R,C15850,"5 V bulk; LDO output, low ESR"
+"C2, C4, C24, C32, C37, C40, C42, C48",8,10uF,C_0603_1608Metric,Samsung CL10A106MA8NRNC 25 V X5R,C96446,1.8 V buck input; 0.9 V buck input; XU316 VDD bulk; 1.8 V bulk at the XU316; AVDD; DREG (internal digital regulator); IOVDD; Bias filter
+"C3, C5, C12",3,22uF,C_0805_2012Metric,Samsung CL21A226MAQNNNE 25 V X5R,C45783,1.8 V buck output; 0.9 V buck output; Op-amp supply filter
+"C6, C7, C15, C30, C39",5,1uF,C_0603_1608Metric,YAGEO CC0603KRX5R9BB105 50 V X5R,C128624,LDO input; LDO output; PLL_AVDD filter; XU316 USB_VDD18; VREF filter (datasheet minimum 1 uF)
+"C8, C10",2,4.7uF,C_0603_1608Metric,Samsung CL10A475KA8NQNC 25 V X5R,C69335,LDO input
+"C13, C14, C46",3,22pF,C_0603_1608Metric,Samsung CL10C220JB8NNNC 50 V C0G,C1653,"Crystal load; Inverter feedback, rolls off above 700 kHz"
+"C16, C17, C18, C19, C20, C21, C22, C23, C25, C26, C27, C28, C29, C31, C33, C34, C35, C36, C38, C41, C43, C47, C57, C58",24,100nF,C_0603_1608Metric,Samsung CL10B104KB8NNNC 50 V X7R,C1591,XU316 VDD decoupling; XU316 VDDIO decoupling; XU316 USB_VDD33; Reset delay; Flash decoupling; Oscillator decoupling; AVDD; DREG; IOVDD; Op-amp decoupling; Expander VCCI; Expander VCCP
+C44,1,100pF,C_0603_1608Metric,Samsung CL10C101JB8NNNC 50 V C0G,C14858,RF filter
+C45,1,100nF,C_1206_3216Metric,Murata GRM31C5C1H104JA01L 50 V C0G,C97946,"Input coupling, C0G (no voltage coefficient)"
+"C49, C50",2,2.2uF,C_0603_1608Metric,Samsung CL10A225KO8NNNC 16 V X5R,C23630,AC coupling to IN1P (with the codec set to 5 kOhm: 14.5 Hz); AC coupling to IN1M
+"C51, C52, C53, C54, C55, C56",6,10nF,C_0603_1608Metric,FH 0603B103K500NT 50 V X7R,C57112,Knob debounce (0.1 ms)
+D1,1,SMF5.0A,D_SOD-123F,Littelfuse SMF5.0A,C151296,VBUS surge / ESD clamp
+"D2, D3, D4, D5",4,PESD5V0S1BA,D_SOD-323,"Nexperia PESD5V0S1BA,115",C19224,Guitar input ESD; Left output ESD; Right output ESD; Common ESD
+"D6, D7, D8, D13",4,LTST-C191KGKT,LED_0603_1608Metric,Lite-On LTST-C191KGKT,C125098,"Meter -36 dBFS, green; Meter -24 dBFS, green; Meter -18 dBFS, green; USB streaming, green"
+"D9, D10",2,LTST-C191KSKT,LED_0603_1608Metric,Lite-On LTST-C191KSKT,C125100,"Meter -12 dBFS, yellow; Meter -6 dBFS, yellow"
+D11,1,LTST-C191KRKT,LED_0603_1608Metric,Lite-On LTST-C191KRKT,C125099,"Meter -1 dBFS (clip), red"
+D12,1,XL-1608UBC-04,LED_0603_1608Metric,XINGLIGHT XL-1608UBC-04,C965807,"Direct monitoring on, blue"
+"FB1, FB2",2,600R@100MHz,L_0603_1608Metric,Murata BLM18KG601SN1D,C85833,5 V input filter; PLL_AVDD filter (XMOS recommended)
+J1,1,USB_C_Receptacle,USB_C_Receptacle_HRO_TYPE-C-31-M-12,Korean Hroparts TYPE-C-31-M-12,C165948,"USB-C receptacle to the phone, USB 2.0 high speed"
+J2,1,3.5mm TRRS,Jack_3.5mm_PJ31060-I_Horizontal,HOOYA PJ-31060,C2939583,"3.5 mm headphone jack (sleeve and ring 2 at the common, not ground)"
+J3,1,xSYS2 (XTAG),PinHeader_2x10_P1.27mm_Vertical_SMD,hanxia HX PZ1.27-2x10P TP,C41376042,XMOS XTAG 4 programming / xSCOPE (xSYS2 pinout)
+J5,1,NMJ6HCD2,Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal,Neutrik NMJ6HCD2,C368502,"6.35 mm guitar input, switched: the tip is grounded while nothing is plugged in"
+"L1, L2",2,2.2uH,L_1008_2520Metric,Murata DFE252012PD-2R2M=P2,C237482,Buck inductor
+"R1, R2",2,5.1k,R_0603_1608Metric,UNI-ROYAL 0603WAF5101T5E,C23186,CC1 Rd: the board is a USB-C sink; CC2 Rd
+"R3, R6",2,200k,R_0603_1608Metric,FOJAN FRC0603F2003TS,C2907009,1.8 V divider top (0.6 V reference); 0.9 V divider bottom
+"R4, R5, R22, R23, R24",5,100k,R_0603_1608Metric,UNI-ROYAL 0603WAF1003T5E,C25803,1.8 V divider bottom; 0.9 V divider top; Defined MCLK level while both outputs are off; Oscillator off until the XU316 enables it
+"R7, R12, R13, R16, R17, R18, R19, R20, R21",9,33,R_0603_1608Metric,UNI-ROYAL 0603WAF330JT5E,C23140,"Op-amp supply filter (with C12: 220 Hz); xSCOPE link series; I2S playback data series termination; I2S frame clock series termination; I2S bit clock series termination; I2S record data series termination (at the codec); MCLK series, 48 kHz family; MCLK series, 44.1 kHz family"
+R8,1,680,R_0603_1608Metric,FH RS-03K6800FT,C88607,Crystal drive limit
+"R9, R26",2,1M,R_0603_1608Metric,UNI-ROYAL 0603WAF1004T5E,C22935,Crystal feedback; Input bias: sets the 1 MOhm input impedance
+"R10, R11, R27, R28, R31, R32, R33, R34, R35, R36, R37",11,10k,R_0603_1608Metric,YAGEO RC0603FR-0710KL,C98220,Reset pull-up; Flash CS pull-up; Inverter input; Inverter feedback (gain -1); Knob pull-up; Expander reset pull-up
+"R14, R15",2,4.7k,R_0603_1608Metric,UNI-ROYAL 0603WAF4701T5E,C23162,I2C pull-up
+R25,1,1k,R_0603_1608Metric,UNI-ROYAL 0603WAF1001T5E,C21190,"Input series resistor (ESD, RF)"
+R29,1,82k,R_0603_1608Metric,FH RS-03K8202FT,C310289,Bias divider top: VBIAS = 1.82 V
+R30,1,47k,R_0603_1608Metric,UNI-ROYAL 0603WAF4702T5E,C25819,Bias divider bottom
+"R38, R39, R40, R41, R42, R43, R44, R45",8,2.2k,R_0603_1608Metric,UNI-ROYAL 0603WAF2201T5E,C4190,"LED current, about 1.4 mA"
+"SW1, SW2",2,EC11E18244A5,RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,Alps EC11E18244A5,C255515,"Gain knob (push: direct monitoring), 18 pulses / 36 detents, push switch; Volume knob (push: mute), 18 pulses / 36 detents, push switch"
+U1,1,USBLC6-2SC6,SOT-23-6,ST USBLC6-2SC6,C7519,USB 2.0 high-speed ESD protection
+"U2, U3",2,TLV62569DBV,SOT-23-5,TI TLV62569DBVR,C141836,"Buck 5 V -> 1.8 V digital (XU316 I/O, flash, codec IOVDD, expander); Buck 5 V -> 0.9 V XU316 core, enabled by 1.8 V"
+U4,1,TLV75533PDBV,SOT-23-5,TI TLV75533PDBVR,C404027,LDO 3.3 V for the XU316 USB PHY
+U5,1,TPS7A2018PDBV,SOT-23-5,TI TPS7A2018PDBVR,C963430,Low-noise 1.8 V: audio oscillators
+U6,1,TPS7A2033PDBV,SOT-23-5,TI TPS7A2033PDBVR,C2862740,Low-noise 3.3 V: codec AVDD
+U7,1,TAC5212,TI_RGE0024R_VQFN-24_4x4mm_P0.5mm,TI TAC5212IRGER,C44853694,"Stereo codec: 119 dB ADC, 120 dB DAC, 62.5 mW headphone driver, I2C 0x50 (ADDR = GND)"
+U8,1,OPA2376AIDR,SOIC-8_3.9x4.9mm_P1.27mm,TI OPA2376AIDR,C46316,"Dual CMOS op-amp, 7.5 nV/rtHz, 2 fA/rtHz: buffer (A) and inverter (B)"
+U9,1,XU316-1024-QF60A-C24,XMOS_QFN-60_7x7mm_P0.4mm_5EP,XMOS XU316-1024-QF60A-C24,,"xcore.ai USB 2.0 HS audio processor, 1.8 V I/O (DigiKey)"
+U10,1,W25Q32JWSSIQ,SOIC-8_5.23x5.23mm_P1.27mm,Winbond W25Q32JWSSIQ (1.8 V),C2456252,"32 Mbit QSPI boot flash, 1.8 V version"
+U11,1,TCA6408APWR,TSSOP-16_4.4x5mm_P0.65mm,TI TCA6408APWR,C206177,"I2C I/O expander, 1.8 V bus side, 5 V LED side"
+X1,1,24.576MHz,Oscillator_SMD_SeikoEpson_SG210-4Pin_2.5x2.0mm,SCTF SX2M24.576M20F30TNN,C5452664,"Audio oscillator 24.576 MHz (48 kHz family), output enable"
+X2,1,22.5792MHz,Oscillator_SMD_SeikoEpson_SG210-4Pin_2.5x2.0mm,SCTF SX2M22.5792M20F30TNN,C5452663,"Audio oscillator 22.5792 MHz (44.1 kHz family), output enable"
+Y1,1,24MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,YXC X322524MOB4SI,C70590,"24 MHz, 12 pF load, 10 ppm"
+
+"H1, H2, H3, H4",4,M2,MountingHole_2.2mm_M2,-,-,Mounting holes (no part)
