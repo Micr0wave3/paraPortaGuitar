@@ -7153,7 +7153,7 @@
       (at 614.68 114.3 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Description" "AC coupling to IN1P (with 11 kOhm: 6.6 Hz)"
+    (property "Description" "AC coupling to IN1P (with the codec set to 5 kOhm: 14.5 Hz)"
       (at 614.68 114.3 0)
       (effects (font (size 1.27 1.27)) hide)
     )

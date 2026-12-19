@@ -301,7 +301,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.127,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -320,7 +320,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -339,7 +339,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -358,7 +358,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -369,7 +369,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.5,
         "via_drill": 0.25,
@@ -377,7 +377,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.127,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -396,7 +396,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.127,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -407,7 +407,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.5,
         "via_drill": 0.25,
@@ -415,7 +415,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.127,
+        "clearance": 0.1,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.25,
@@ -426,7 +426,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.25,
+        "track_width": 0.2,
         "tuning_profile": "",
         "via_diameter": 0.5,
         "via_drill": 0.25,
@@ -439,6 +439,10 @@
     "net_colors": {},
     "netclass_assignments": {},
     "netclass_patterns": [
+      {
+        "netclass": "Core",
+        "pattern": "/+0V9"
+      },
       {
         "netclass": "Power",
         "pattern": "/+1V8_CLK"
@@ -464,30 +468,6 @@
         "pattern": "/+5V_OP"
       },
       {
-        "netclass": "Power",
-        "pattern": "/CODEC_DREG"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/PLL_AVDD"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/SW_1V8"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/VBUS"
-      },
-      {
-        "netclass": "Core",
-        "pattern": "/+0V9"
-      },
-      {
-        "netclass": "Core",
-        "pattern": "/SW_0V9"
-      },
-      {
         "netclass": "Audio",
         "pattern": "/ADC_INM"
       },
@@ -498,6 +478,18 @@
       {
         "netclass": "Audio",
         "pattern": "/BUF_OUT"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/CC1"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/CC2"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/CODEC_DREG"
       },
       {
         "netclass": "Audio",
@@ -540,26 +532,6 @@
         "pattern": "/INV_OUT"
       },
       {
-        "netclass": "Audio",
-        "pattern": "/VBIAS"
-      },
-      {
-        "netclass": "USB",
-        "pattern": "/CC1"
-      },
-      {
-        "netclass": "USB",
-        "pattern": "/CC2"
-      },
-      {
-        "netclass": "USB",
-        "pattern": "/USB_DM"
-      },
-      {
-        "netclass": "USB",
-        "pattern": "/USB_DP"
-      },
-      {
         "netclass": "Clock",
         "pattern": "/MCLK_X"
       },
@@ -570,6 +542,34 @@
       {
         "netclass": "Clock",
         "pattern": "/OSC_48"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/PLL_AVDD"
+      },
+      {
+        "netclass": "Core",
+        "pattern": "/SW_0V9"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SW_1V8"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_DP"
+      },
+      {
+        "netclass": "Audio",
+        "pattern": "/VBIAS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VBUS"
       },
       {
         "netclass": "GND",
